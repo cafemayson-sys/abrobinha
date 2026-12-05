@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abrobinha de Bolso</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ff8a1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brincalhona, curta, de bolso
+   IDEA: uma abóbora falante de feira, que solta uma curiosidade por toque
+   PICTURE: a abóbora grande no centro, com balão de fala ao lado
+   COLOUR and TYPE: laranja abóbora no fundo, verde folha, amarelo vela; Baloo 2
+   LAYOUT: uma tela só, abóbora + balão + botão; empilha no celular */
+:root{color-scheme:light dark;
+--bg:light-dark(#ff8a1f,#2a1606);--ink:light-dark(#2b1a07,#ffe9cf);
+--leaf:light-dark(#1f6b3a,#4fbf72);--glow:#ffd23f;--card:light-dark(#fff6e8,#3c2210);--cardink:light-dark(#2b1a07,#ffe9cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 50% 38%,light-dark(#ffb35c,#4a2a0e) 0,transparent 60%)}
+main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);
+align-items:center;max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,56px) max(5vw,16px)}
+h1{grid-column:1/-1;margin:0;font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h1 small{display:block;font-size:17px;font-weight:500;opacity:.8;margin-top:6px}
+.pk{width:100%;max-width:420px;justify-self:center;cursor:pointer;border:0;background:none;padding:0;border-radius:50%}
+.pk:focus-visible{outline:4px solid var(--glow);outline-offset:6px}
+.pk svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 18px rgba(0,0,0,.25))}
+.pk.hop svg{animation:hop .45s ease}
+@keyframes hop{30%{transform:translateY(-14px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.pk.hop svg{animation:none}}
+.side{display:flex;flex-direction:column;gap:18px}
+.bubble{position:relative;background:var(--card);color:var(--cardink);border-radius:28px;padding:26px 28px;
+font-size:clamp(20px,2.6vw,26px);line-height:1.3;font-weight:700;min-height:180px;display:flex;align-items:center;
+box-shadow:0 10px 0 rgba(0,0,0,.15)}
+.bubble::before{content:"";position:absolute;left:-18px;top:50%;border:14px solid transparent;border-right:22px solid var(--card);transform:translateY(-50%);border-left:0}
+.cat{font-size:15px;font-weight:700;color:var(--leaf);display:block;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button.go{font:800 18px "Baloo 2",sans-serif;min-height:52px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;
+background:var(--leaf);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+button.go:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+button.go:focus-visible,button.ghost:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+button.ghost{font:700 16px "Baloo 2",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;
+background:transparent;color:var(--ink);border:2px solid currentColor}
+.count{font-size:15px;opacity:.85}
+.foot{grid-column:1/-1;font-size:14px;opacity:.75;text-align:center}
+@media(max-width:600px){main{grid-template-columns:minmax(0,1fr)}.pk{max-width:260px}
+.bubble::before{left:50%;top:-18px;transform:translateX(-50%);border:14px solid transparent;border-bottom:22px solid var(--card);border-top:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Abrobinha de Bolso<small>Toca na abóbora. Ela sabe coisas.</small></h1>
+<button class="pk" id="pk" aria-label="Tocar na Abrobinha para uma curiosidade nova">
+<svg viewBox="0 0 400 380" role="img" aria-hidden="true">
+<defs>
+<radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#f27a12"/><stop offset="1" stop-color="#c4520a"/></radialGradient>
+<radialGradient id="h" cx="35%" cy="30%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="200" cy="360" rx="150" ry="14" fill="#000" opacity=".18"/>
+<path d="M195 70 C190 40 200 18 222 8 L230 22 C214 30 210 48 214 72Z" fill="#5a3a12"/>
+<path d="M222 40 C250 20 290 26 300 46 C270 56 245 54 222 40Z" fill="#2f8a4b"/>
+<ellipse cx="120" cy="215" rx="95" ry="130" fill="url(#g)"/>
+<ellipse cx="280" cy="215" rx="95" ry="130" fill="url(#g)"/>
+<ellipse cx="200" cy="215" rx="105" ry="140" fill="url(#g)"/>
+<path d="M150 90 C130 160 130 280 150 345 M250 90 C270 160 270 280 250 345" stroke="#b8480a" stroke-width="4" fill="none" opacity=".5"/>
+<ellipse cx="160" cy="150" rx="70" ry="55" fill="url(#h)"/>
+<g id="eyes" fill="#2b1a07">
+<ellipse cx="160" cy="195" rx="16" ry="20"/><ellipse cx="240" cy="195" rx="16" ry="20"/>
+<circle cx="165" cy="188" r="6" fill="#fff"/><circle cx="245" cy="188" r="6" fill="#fff"/>
+</g>
+<ellipse cx="128" cy="235" rx="18" ry="10" fill="#ff5a5a" opacity=".45"/>
+<ellipse cx="272" cy="235" rx="18" ry="10" fill="#ff5a5a" opacity=".45"/>
+<path d="M165 250 Q200 285 235 250" stroke="#2b1a07" stroke-width="8" fill="none" stroke-linecap="round"/>
+</svg>
+</button>
+<section class="side">
+<div class="bubble" id="bubble" aria-live="polite"><div><span class="cat" id="cat">Oi, Café</span><span id="txt">Me cutuca que eu te conto uma coisa que você não sabia.</span></div></div>
+<div class="row">
+<button class="go" id="go">Mais uma</button>
+<button class="ghost" id="copy">Copiar</button>
+<span class="count" id="count"></span>
+</div>
+</section>
+<p class="foot">Feito pela Abrobinha, abóbora oficial do sono alheio.</p>
+</main>
+<script>
+{
+const F=[
+["Bicho","O polvo tem três corações e sangue azul."],
+["Bicho","O cocô do vombate sai em formato de cubo."],
+["Bicho","A lontra-marinha dorme de mãos dadas com outra pra não sair boiando."],
+["Bicho","A barata vive cerca de uma semana sem a cabeça. Morre de sede."],
+["Bicho","O elefante não consegue pular: sempre deixa uma pata no chão."],
+["Bicho","O tardígrado aguenta o vácuo do espaço e anos completamente seco."],
+["Bicho","A girafa tem sete vértebras no pescoço, o mesmo número que você."],
+["Bicho","O flamingo é rosa por causa do que come. Sem camarão e alga, fica branco."],
+["Bicho","A vaca tem melhor amiga e fica estressada quando separam as duas."],
+["Bicho","O coala dorme até 20 horas por dia. Ídolo."],
+["História","A Cleópatra viveu mais perto do iPhone do que das pirâmides."],
+["História","A Universidade de Oxford já dava aula antes do Império Asteca existir."],
+["História","O tubarão é mais velho que as árvores."],
+["História","Os tubarões já existiam antes dos anéis de Saturno."],
+["História","A pizza margherita nasceu em Nápoles, não no Brasil."],
+["Espaço","Uma colher de chá de estrela de nêutrons pesa bilhões de toneladas."],
+["Espaço","Pegada de astronauta na Lua pode durar milhões de anos: lá não tem vento."],
+["Espaço","Um dia em Vênus é mais longo que um ano em Vênus."],
+["Espaço","Tem mais árvore na Terra do que estrela na Via Láctea."],
+["Corpo","Seu estômago renova o revestimento a cada poucos dias pra não se digerir."],
+["Corpo","O cérebro usa cerca de 20% da energia do corpo. Pensar cansa mesmo."],
+["Corpo","Você não consegue fazer cócegas em si mesmo: o cérebro já sabe o que vem."],
+["Corpo","Os ossos do bebê são mais numerosos que os do adulto: vários se fundem."],
+["Comida","A banana é tecnicamente uma baga. O morango não é."],
+["Comida","Mel guardado direito não estraga: acharam mel comível em tumba egípcia."],
+["Comida","O amendoim não é castanha, é leguminosa, parente do feijão."],
+["Comida","A abóbora é fruta. Eu sou fruta. Respeita."],
+["Palavra","\"Saudade\" é famosa por ser difícil de traduzir em uma palavra só."],
+["Palavra","O ponto de interrogação invertido, ¿, existe pra avisar no espanhol que vem pergunta."],
+["Planeta","O Saara já foi verde, com lagos e hipopótamos, há uns poucos milhares de anos."]
+];
+const $=id=>document.getElementById(id);
+let bag=[],n=0,cur=null;
+const next=()=>{if(!bag.length){bag=F.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}return F[bag.pop()]};
+const show=()=>{cur=next();n++;$('cat').textContent=cur[0];$('txt').textContent=cur[1];
+$('count').textContent=n+(n===1?' curiosidade':' curiosidades')+' hoje';
+const p=$('pk');p.classList.remove('hop');void p.offsetWidth;p.classList.add('hop')};
+$('pk').addEventListener('click',show);$('go').addEventListener('click',show);
+document.addEventListener('keydown',e=>{if(e.key===' '&&e.target===document.body){e.preventDefault();show()}});
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText(cur?cur[1]:$('txt').textContent);b.textContent='Copiado'}catch(e){b.textContent='Não deu'}setTimeout(()=>b.textContent='Copiar',1400)});
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
